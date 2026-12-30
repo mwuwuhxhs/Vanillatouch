@@ -1,0 +1,36 @@
+name: Build Vanilla Touch
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Read version and package resource pack
+        id: pack
+        run: |
+          VERSION=$(tr -d '\r\n' < version.txt)
+          test -n "$VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          mkdir -p dist
+          zip -qr dist/vanillatouch.zip pack.mcmeta assets
+          printf '{"version":"%s"}\n' "$VERSION" > dist/latest.json
+      - name: Publish resource pack release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.pack.outputs.version }}
+          name: Vanilla Touch v${{ steps.pack.outputs.version }}
+          body: Vanilla Touch resource pack for Minecraft Java 26.1.2.
+          files: |
+            dist/vanillatouch.zip
+            dist/latest.json
+          overwrite_files: true
+          make_latest: true
