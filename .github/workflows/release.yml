@@ -14,6 +14,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+      - name: Install image tool
+        run: python3 -m pip install --user Pillow
       - name: Read version and package resource pack
         id: pack
         run: |
@@ -21,7 +23,7 @@ jobs:
           test -n "$VERSION"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           mkdir -p dist
-          python3 tools/generate_chain_texture.py
+          python3 tools/generate_totem_texture.py
           zip -qr dist/vanillatouch.zip pack.mcmeta assets
           printf '{"version":"%s"}\n' "$VERSION" > dist/latest.json
       - name: Publish resource pack release
@@ -29,7 +31,7 @@ jobs:
         with:
           tag_name: v${{ steps.pack.outputs.version }}
           name: Vanilla Touch v${{ steps.pack.outputs.version }}
-          body: Vanilla Touch resource pack for Minecraft Java 26.1.2.
+          body: Vanilla Touch resource pack for Minecraft Java 26.1.2. Silver totem with blue eyes.
           files: |
             dist/vanillatouch.zip
             dist/latest.json
