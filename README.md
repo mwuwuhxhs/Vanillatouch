@@ -1,18 +1,16 @@
 # Vanilla Touch
 
-Небольшой ресурс-пак для Minecraft Java 26.1.2. Цель — постепенно заменять отдельные ванильные текстуры, сохраняя оригинальный стиль Minecraft и разрешение 16×16.
+Vanilla Touch is a subtle pixel-art resource pack for Minecraft Java 26.1.2.
 
-## Структура
+## Current totem style
 
-- `pack.mcmeta` — метаданные ресурс-пака.
-- `assets/minecraft/textures/item/` — изменённые текстуры предметов.
-- `assets/minecraft/textures/block/` — изменённые текстуры блоков.
-- `assets/minecraft/textures/entity/` — изменённые текстуры существ и объектов.
+- Keeps the original vanilla Totem of Undying silhouette and 16×16 pixel layout.
+- Recolors the gold/brown palette into cool silver, steel, and graphite shades.
+- Changes the green eyes to vivid blue with light-cyan highlights.
+- Does not add geometry or change the item model.
 
-В пак добавляются только изменённые файлы PNG. Все остальные ресурсы Minecraft остаются ванильными.
+The build downloads the exact vanilla 26.1.2 totem texture and recolors its palette without moving pixels or changing transparency.
 
-## Обновления
+## Build
 
-При каждом обновлении `version.txt` GitHub Actions собирает `vanillatouch.zip` и публикует его в GitHub Releases вместе с `latest.json`. Мод Visual Cosmetics проверяет этот файл и скачивает архив только после нажатия кнопки пользователем.
-
-Пока это стартовая заготовка; новые текстуры будем добавлять постепенно.
+Run `python3 -m pip install Pillow`, then `python3 tools/generate_totem_texture.py`.
