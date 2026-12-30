@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a compact, chunky 3D Blackout Berserker model for the netherite sword."""
+"""Generate a longer, slimmer, properly proportioned 3D Blackout sword."""
 import json
 from pathlib import Path
 from PIL import Image
@@ -8,87 +8,60 @@ ROOT = Path("assets/minecraft")
 TEXTURE = ROOT / "textures/item/blackout_berserker.png"
 MODEL = ROOT / "models/item/vanillatouch/blackout_berserker.json"
 ITEM = ROOT / "items/netherite_sword.json"
-
-# Near-black charcoal palette. Each palette entry is a 1x1 UV swatch.
 PALETTE = [
-    (7, 8, 10, 255),      # almost-black side
-    (13, 15, 18, 255),    # dark steel
-    (22, 25, 29, 255),    # body
-    (32, 36, 41, 255),    # bevel
-    (45, 50, 56, 255),    # restrained edge highlight
-    (18, 20, 24, 255),    # grip / dark inset
+    (6, 7, 9, 255), (13, 15, 18, 255), (22, 25, 30, 255),
+    (34, 39, 45, 255), (52, 59, 67, 255), (17, 19, 23, 255),
+    (28, 32, 37, 255),
 ]
 
-def face(shade):
-    u = shade
-    return {"uv": [u, 0, u + 1, 1], "texture": "#all"}
+def face(i):
+    return {"uv": [i, 0, i + 1, 1], "texture": "#all"}
 
-def element(name, bounds, shades, rotation=None):
-    item = {
-        "from": bounds[:3],
-        "to": bounds[3:],
-        "faces": {side: face(shade) for side, shade in shades.items()},
-    }
-    if rotation:
-        item["rotation"] = rotation
-    return item
+def box(bounds, front=2, back=1, edge=0, bevel=3, top=4, bottom=1):
+    return {"from": bounds[:3], "to": bounds[3:], "faces": {
+        "north": face(front), "south": face(back), "east": face(edge),
+        "west": face(bevel), "up": face(top), "down": face(bottom)}}
 
 def main():
     TEXTURE.parent.mkdir(parents=True, exist_ok=True)
     MODEL.parent.mkdir(parents=True, exist_ok=True)
     ITEM.parent.mkdir(parents=True, exist_ok=True)
-
     atlas = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     for i, color in enumerate(PALETTE):
         atlas.putpixel((i, 0), color)
     atlas.save(TEXTURE)
 
-    # Every component is a real cuboid with front/back/side faces, not a flat sprite.
-    # The blade grows wider toward the guard and has a raised central spine.
-    e = []
-    e.append(element("blade_lower", [4.5, 5.2, 5.0, 11.5, 9.0, 11.0],
-        {"north":3,"south":2,"east":0,"west":3,"up":4,"down":1}))
-    e.append(element("blade_mid", [5.2, 8.7, 5.35, 10.8, 13.0, 10.65],
-        {"north":3,"south":2,"east":0,"west":3,"up":4,"down":1}))
-    e.append(element("blade_upper", [6.0, 12.6, 5.7, 10.0, 14.7, 10.3],
-        {"north":3,"south":2,"east":0,"west":3,"up":4,"down":1}))
-    e.append(element("blade_tip", [7.0, 14.2, 6.0, 9.0, 15.8, 10.0],
-        {"north":4,"south":2,"east":0,"west":3,"up":4,"down":1}))
-    # Raised ridge and dark inset create visible depth when viewed at an angle.
-    e.append(element("raised_spine", [7.1, 6.1, 4.45, 8.9, 13.8, 11.55],
-        {"north":4,"south":3,"east":1,"west":3,"up":4,"down":2}))
-    e.append(element("fuller_inset", [7.55, 7.0, 4.35, 8.45, 12.5, 4.6],
-        {"north":0,"south":1,"east":0,"west":0,"up":1,"down":0}))
-    # Wide, thick guard with slightly stepped shoulders.
-    e.append(element("guard_left", [2.4, 4.0, 4.7, 7.2, 5.8, 11.3],
-        {"north":3,"south":2,"east":0,"west":4,"up":4,"down":1}))
-    e.append(element("guard_right", [8.8, 4.0, 4.7, 13.6, 5.8, 11.3],
-        {"north":3,"south":2,"east":4,"west":0,"up":4,"down":1}))
-    e.append(element("guard_center", [6.2, 3.65, 4.35, 9.8, 6.1, 11.65],
-        {"north":2,"south":1,"east":0,"west":3,"up":4,"down":1}))
-    # Thick, balanced grip and pommel.
-    e.append(element("grip", [6.55, 0.9, 5.15, 9.45, 4.25, 10.85],
-        {"north":5,"south":1,"east":0,"west":2,"up":2,"down":0}))
-    e.append(element("grip_wrap_1", [6.35, 1.45, 4.95, 9.65, 1.9, 11.05],
-        {"north":2,"south":1,"east":0,"west":3,"up":3,"down":0}))
-    e.append(element("grip_wrap_2", [6.35, 2.55, 4.95, 9.65, 3.0, 11.05],
-        {"north":2,"south":1,"east":0,"west":3,"up":3,"down":0}))
-    e.append(element("pommel", [5.8, 0.0, 4.7, 10.2, 1.35, 11.3],
-        {"north":3,"south":2,"east":0,"west":4,"up":4,"down":1}))
-
+    e = [
+        # Long, narrow blade: nearly twice the previous visible blade length.
+        box([7.0, 5.0, 6.0, 9.0, 28.5, 10.0], 2, 1, 0, 3),
+        box([7.35, 7.0, 5.45, 8.65, 27.5, 10.55], 3, 2, 0, 4),
+        # Narrow tapered point at the very top.
+        box([7.45, 27.0, 6.1, 8.55, 31.5, 9.9], 3, 2, 0, 4, 4, 1),
+        # Slim dark fuller down the centre, inset into the broad blade face.
+        box([7.75, 9.0, 5.35, 8.25, 25.5, 5.75], 0, 1, 0, 2, 2, 1),
+        # Compact crossguard, not wider than the blade by an absurd amount.
+        box([3.2, 4.0, 5.3, 12.8, 5.5, 10.7], 3, 2, 0, 4),
+        box([6.7, 3.5, 4.9, 9.3, 6.1, 11.1], 2, 1, 0, 3),
+        # Long, narrow grip and small pommel.
+        box([7.0, -7.5, 6.15, 9.0, 3.8, 9.85], 5, 1, 0, 2, 3, 0),
+        box([6.8, -3.8, 5.95, 9.2, -3.1, 10.05], 3, 2, 0, 4),
+        box([6.8, -1.0, 5.95, 9.2, -0.3, 10.05], 3, 2, 0, 4),
+        box([6.25, -9.0, 5.45, 9.75, -7.0, 10.55], 3, 2, 0, 4),
+    ]
     model = {
         "parent": "minecraft:item/handheld",
         "textures": {"all": "minecraft:item/blackout_berserker"},
+        "display": {
+            "firstperson_righthand": {"rotation": [0, -90, 15], "translation": [0, 2.0, 0.5], "scale": [0.58, 0.58, 0.58]},
+            "firstperson_lefthand": {"rotation": [0, 90, -15], "translation": [0, 2.0, 0.5], "scale": [0.58, 0.58, 0.58]},
+            "thirdperson_righthand": {"rotation": [0, -90, 55], "translation": [0, 3.0, 0.5], "scale": [0.72, 0.72, 0.72]},
+            "thirdperson_lefthand": {"rotation": [0, 90, -55], "translation": [0, 3.0, 0.5], "scale": [0.72, 0.72, 0.72]}
+        },
         "elements": e,
     }
     MODEL.write_text(json.dumps(model, indent=2) + "\n", encoding="utf-8")
-    ITEM.write_text(json.dumps({
-        "model": {
-            "type": "minecraft:model",
-            "model": "minecraft:item/vanillatouch/blackout_berserker"
-        }
-    }, indent=2) + "\n", encoding="utf-8")
-    print(f"Generated chunky 3D model with {len(e)} cuboids, texture {TEXTURE}")
+    ITEM.write_text(json.dumps({"model":{"type":"minecraft:model","model":"minecraft:item/vanillatouch/blackout_berserker"}}, indent=2)+"\n", encoding="utf-8")
+    print("Generated elongated Blackout sword: 31.5 units tall with slim blade and grip")
 
 if __name__ == "__main__":
     main()
