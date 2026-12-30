@@ -26,6 +26,7 @@ jobs:
           python3 tools/generate_totem_texture.py
           python3 tools/generate_blackout_sword.py
           python3 tools/generate_death_scythe.py
+          python3 tools/generate_netherite_armor.py
           zip -qr dist/vanillatouch.zip pack.mcmeta assets
           printf '{"version":"%s"}\n' "$VERSION" > dist/latest.json
       - name: Publish resource pack release
