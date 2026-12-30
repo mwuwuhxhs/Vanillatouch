@@ -6,9 +6,9 @@ from urllib.request import urlopen
 
 from PIL import Image
 
-BASE = "https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.1.2/assets/minecraft/textures/models/armor"
-FILES = ("netherite_layer_1.png", "netherite_layer_2.png")
-OUT = Path("assets/minecraft/textures/models/armor")
+BASE = "https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.1.2/assets/minecraft/textures/entity/equipment"
+FILES = (("humanoid/netherite.png", "humanoid/netherite.png"), ("humanoid_leggings/netherite.png", "humanoid_leggings/netherite.png"))
+OUT = Path("assets/minecraft/textures/entity/equipment")
 
 def silver(r, g, b):
     # Preserve the vanilla texture's pixel structure and luminance shading,
@@ -24,8 +24,8 @@ def silver(r, g, b):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for name in FILES:
-        url = f"{BASE}/{name}"
+    for source_name, output_name in FILES:
+        url = f"{BASE}/{source_name}"
         with urlopen(url, timeout=30) as response:
             original = Image.open(BytesIO(response.read())).convert("RGBA")
         pixels = []
@@ -36,7 +36,7 @@ def main():
                 pixels.append((*silver(r, g, b), a))
         recolored = Image.new("RGBA", original.size)
         recolored.putdata(pixels)
-        target = OUT / name
+        target = OUT / output_name
         recolored.save(target, format="PNG", optimize=False)
         print(f"Generated {target} ({original.width}x{original.height})")
 
