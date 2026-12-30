@@ -37,3 +37,11 @@ Run `python3 -m pip install Pillow`, then `python3 tools/generate_totem_texture.
 - Replaces only the iron hoe with a chunky, volumetric steel crowbar.
 - Includes a long shaft, dark wrapped grip, flattened chisel end, and a split curved nail-puller claw.
 - Uses a cool steel palette with shaded bevels; other hoe materials remain unchanged.
+
+
+## Animated light sword (diamond sword replacement)
+
+- Replaces only the diamond sword with a 2D cyan energy blade and a dark graphite hilt.
+- Preserves the vanilla 16×16 sword silhouette and uses a vertically stacked animated texture.
+- A bright white-cyan highlight sweeps along the blade; the animation is texture-based, with no custom 3D geometry.
+- The release build downloads the vanilla Minecraft Java 26.1.2 diamond sword texture and generates all animation frames.
