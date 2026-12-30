@@ -1,15 +1,6 @@
 {
   "model": {
-    "type": "minecraft:composite",
-    "models": [
-      {
-        "type": "minecraft:model",
-        "model": "minecraft:item/totem_of_undying"
-      },
-      {
-        "type": "minecraft:model",
-        "model": "minecraft:item/vanillatouch/totem_of_undying_chain"
-      }
-    ]
+    "type": "minecraft:model",
+    "model": "minecraft:item/totem_of_undying"
   }
 }
