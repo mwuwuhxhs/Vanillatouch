@@ -30,3 +30,10 @@ Run `python3 -m pip install Pillow`, then `python3 tools/generate_totem_texture.
 - Preserves the original pixel layout, alpha transparency, shading, and texture details.
 - Applies to the complete netherite armor set only; other armor materials are unchanged.
 - Generated from the vanilla Minecraft Java 26.1.2 armor textures during the release build.
+
+
+## Steel crowbar (iron hoe replacement)
+
+- Replaces only the iron hoe with a chunky, volumetric steel crowbar.
+- Includes a long shaft, dark wrapped grip, flattened chisel end, and a split curved nail-puller claw.
+- Uses a cool steel palette with shaded bevels; other hoe materials remain unchanged.
