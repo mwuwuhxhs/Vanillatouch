@@ -22,3 +22,11 @@ Run `python3 -m pip install Pillow`, then `python3 tools/generate_totem_texture.
 - Uses a compact 16×16 silhouette with a slightly broader blade toward the guard.
 - Recolors the sword into a restrained near-black charcoal palette.
 - The build downloads the exact vanilla 26.1.2 sword texture and generates the replacement.
+
+
+## White/silver netherite armor
+
+- Recolors both vanilla netherite armor layer textures into a detailed white, silver, and gray palette.
+- Preserves the original pixel layout, alpha transparency, shading, and texture details.
+- Applies to the complete netherite armor set only; other armor materials are unchanged.
+- Generated from the vanilla Minecraft Java 26.1.2 armor textures during the release build.
