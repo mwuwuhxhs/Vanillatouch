@@ -27,6 +27,7 @@ jobs:
           python3 tools/generate_blackout_sword.py
           python3 tools/generate_death_scythe.py
           python3 tools/generate_netherite_armor.py
+          python3 tools/generate_iron_crowbar.py
           zip -qr dist/vanillatouch.zip pack.mcmeta assets
           printf '{"version":"%s"}\n' "$VERSION" > dist/latest.json
       - name: Publish resource pack release
@@ -34,7 +35,7 @@ jobs:
         with:
           tag_name: v${{ steps.pack.outputs.version }}
           name: Vanilla Touch v${{ steps.pack.outputs.version }}
-          body: Vanilla Touch resource pack for Minecraft Java 26.1.2. Silver totem with blue eyes compact 3D Blackout Berserker netherite sword, and a 3D Death Scythe replacing the netherite axe.
+          body: Vanilla Touch resource pack for Minecraft Java 26.1.2. Silver totem with blue eyes compact 3D Blackout Berserker netherite sword, a 3D Death Scythe replacing the netherite axe, and a 3D steel crowbar replacing the iron hoe.
           files: |
             dist/vanillatouch.zip
             dist/latest.json
