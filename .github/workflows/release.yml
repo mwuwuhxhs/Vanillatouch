@@ -21,6 +21,7 @@ jobs:
           test -n "$VERSION"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           mkdir -p dist
+          python3 tools/generate_chain_texture.py
           zip -qr dist/vanillatouch.zip pack.mcmeta assets
           printf '{"version":"%s"}\n' "$VERSION" > dist/latest.json
       - name: Publish resource pack release
