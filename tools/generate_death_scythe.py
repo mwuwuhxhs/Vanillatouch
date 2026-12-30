@@ -1,89 +1,50 @@
 #!/usr/bin/env python3
-"""Generate a recognisable long-hafted 3D Death Scythe for the netherite axe."""
+"""Generate a clearly recognizable long-shafted 3D crescent Death Scythe."""
 import json
 from pathlib import Path
 from PIL import Image
-
-ROOT = Path("assets/minecraft")
-TEXTURE = ROOT / "textures/item/death_scythe.png"
-MODEL = ROOT / "models/item/vanillatouch/death_scythe.json"
-ITEM = ROOT / "items/netherite_axe.json"
-PALETTE = [
-    (5, 6, 8, 255), (12, 14, 17, 255), (21, 24, 29, 255),
-    (34, 39, 46, 255), (54, 62, 71, 255), (16, 18, 22, 255),
-    (27, 31, 37, 255),
-]
-
-def face(i):
-    return {"uv": [i, 0, i + 1, 1], "texture": "#all"}
-
-def box(bounds, front=2, back=1, edge=0, bevel=3, top=4, bottom=1, rotation=None):
-    item = {"from": bounds[:3], "to": bounds[3:], "faces": {
-        "north": face(front), "south": face(back), "east": face(edge),
-        "west": face(bevel), "up": face(top), "down": face(bottom)}}
-    if rotation:
-        item["rotation"] = rotation
-    return item
-
-def rz(angle, origin):
-    return {"origin": origin, "axis": "z", "angle": angle, "rescale": True}
-
+ROOT=Path("assets/minecraft")
+TEXTURE=ROOT/"textures/item/death_scythe.png"
+MODEL=ROOT/"models/item/vanillatouch/death_scythe.json"
+ITEM=ROOT/"items/netherite_axe.json"
+PALETTE=[(6,7,9,255),(13,15,18,255),(22,25,30,255),(34,39,45,255),(52,60,69,255),(17,19,23,255),(29,33,39,255)]
+def face(s): return {"uv":[s,0,s+1,1],"texture":"#all"}
+def box(b,sh,angle=None,origin=None):
+ item={"from":b[:3],"to":b[3:],"faces":{k:face(v) for k,v in sh.items()}}
+ if angle is not None: item["rotation"]={"origin":origin,"axis":"z","angle":angle,"rescale":True}
+ return item
 def main():
-    TEXTURE.parent.mkdir(parents=True, exist_ok=True)
-    MODEL.parent.mkdir(parents=True, exist_ok=True)
-    ITEM.parent.mkdir(parents=True, exist_ok=True)
-    atlas = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    for i, color in enumerate(PALETTE):
-        atlas.putpixel((i, 0), color)
-    atlas.save(TEXTURE)
-
-    e = [
-        # Extended pole: unmistakably a long scythe handle, not an axe haft.
-        box([7.1, -8.0, 6.1, 8.9, 25.0, 9.9], 2, 1, 0, 3),
-        box([7.4, -7.0, 5.65, 8.6, 24.0, 10.35], 1, 5, 0, 2),
-        # Lower grip and separated metal collars.
-        box([6.8, -8.0, 5.7, 9.2, -6.5, 10.3], 3, 2, 0, 4),
-        box([6.8, -3.5, 5.7, 9.2, -2.9, 10.3], 3, 2, 0, 4),
-        box([6.8, 1.0, 5.7, 9.2, 1.6, 10.3], 3, 2, 0, 4),
-        box([6.1, -10.0, 5.0, 9.9, -7.8, 11.0], 3, 2, 0, 4),
-        # Long socket and transverse blade mount.
-        box([6.1, 21.5, 4.8, 10.0, 26.0, 11.2], 3, 2, 0, 4),
-        box([4.0, 23.0, 4.6, 12.0, 25.0, 11.4], 3, 2, 0, 4),
-        # Crescent blade follows an obvious curved arc to the left of the pole.
-        # Overlapping thick segments form the outer cutting edge and pointed tip.
-        box([9.0, 24.0, 4.0, 16.0, 27.0, 12.0], 3, 2, 1, 4, 4, 1,
-            rz(-8, [9.0, 24.0, 8.0])),
-        box([5.0, 25.0, 3.8, 13.0, 28.0, 12.2], 3, 2, 1, 4, 4, 1,
-            rz(-18, [8.0, 26.0, 8.0])),
-        box([1.0, 23.0, 3.7, 9.5, 26.0, 12.3], 3, 2, 1, 4, 4, 1,
-            rz(-30, [5.0, 25.0, 8.0])),
-        box([-3.0, 19.0, 3.8, 5.5, 22.0, 12.2], 3, 2, 1, 4, 4, 1,
-            rz(-42, [1.0, 21.0, 8.0])),
-        # Inner curved ridge follows the blade and catches a thin steel highlight.
-        box([8.8, 24.5, 3.6, 15.0, 25.2, 12.4], 4, 3, 1, 4, 4, 1,
-            rz(-8, [9.0, 24.0, 8.0])),
-        box([4.8, 25.5, 3.5, 12.0, 26.2, 12.5], 4, 3, 1, 4, 4, 1,
-            rz(-18, [8.0, 26.0, 8.0])),
-        box([0.8, 23.5, 3.4, 8.5, 24.2, 12.6], 4, 3, 1, 4, 4, 1,
-            rz(-30, [5.0, 25.0, 8.0])),
-        # Thin, pointed terminal makes the hooked crescent silhouette clear.
-        box([-5.0, 16.0, 4.8, 0.5, 19.0, 11.2], 4, 2, 0, 4, 4, 1,
-            rz(-48, [-2.0, 18.0, 8.0])),
-    ]
-    model = {
-        "parent": "minecraft:item/handheld",
-        "textures": {"all": "minecraft:item/death_scythe"},
-        "display": {
-            "firstperson_righthand": {"rotation": [0, -90, 15], "translation": [0, 2.0, 0.5], "scale": [0.62, 0.62, 0.62]},
-            "firstperson_lefthand": {"rotation": [0, 90, -15], "translation": [0, 2.0, 0.5], "scale": [0.62, 0.62, 0.62]},
-            "thirdperson_righthand": {"rotation": [0, -90, 55], "translation": [0, 3.0, 0.5], "scale": [0.78, 0.78, 0.78]},
-            "thirdperson_lefthand": {"rotation": [0, 90, -55], "translation": [0, 3.0, 0.5], "scale": [0.78, 0.78, 0.78]}
-        },
-        "elements": e,
-    }
-    MODEL.write_text(json.dumps(model, indent=2) + "\n", encoding="utf-8")
-    ITEM.write_text(json.dumps({"model":{"type":"minecraft:model","model":"minecraft:item/vanillatouch/death_scythe"}}, indent=2)+"\n", encoding="utf-8")
-    print(f"Generated elongated Death Scythe with {len(e)} cuboids")
-
-if __name__ == "__main__":
-    main()
+ TEXTURE.parent.mkdir(parents=True,exist_ok=True); MODEL.parent.mkdir(parents=True,exist_ok=True); ITEM.parent.mkdir(parents=True,exist_ok=True)
+ atlas=Image.new("RGBA",(16,16),(0,0,0,0))
+ for i,c in enumerate(PALETTE): atlas.putpixel((i,0),c)
+ atlas.save(TEXTURE)
+ e=[
+ box([7.1,-5,6.1,8.9,19,9.9],{"north":2,"south":1,"east":0,"west":3,"up":4,"down":0}),
+ box([7.45,-4,5.65,8.55,18.5,10.35],{"north":1,"south":5,"east":0,"west":2,"up":3,"down":0}),
+ box([6,-5.8,5,10,-4.2,11],{"north":3,"south":2,"east":0,"west":4,"up":4,"down":1}),
+ ]
+ for y in (-3,1,5,9,13):
+  e.append(box([6.8,y,5.8,9.2,y+0.5,10.2],{"north":3,"south":5,"east":0,"west":2,"up":4,"down":1}))
+ e += [
+ box([6,15,4.7,10,18.5,11.3],{"north":3,"south":2,"east":0,"west":4,"up":4,"down":1}),
+ box([5.2,17,4.4,10.8,19,11.6],{"north":2,"south":1,"east":0,"west":3,"up":4,"down":1}),
+ # Crescent blade: segmented arc starts at socket, sweeps right, curls downward and hooks inward.
+ box([8.2,17,4,13,19.2,12],{"north":3,"south":2,"east":1,"west":4,"up":4,"down":0},-12,[8.5,17.5,8]),
+ box([11,15,4,17,17.2,12],{"north":3,"south":2,"east":1,"west":4,"up":4,"down":0},-28,[11,16,8]),
+ box([14,11,4,19.5,13.3,12],{"north":3,"south":2,"east":1,"west":4,"up":4,"down":0},-48,[14,12,8]),
+ box([14.5,6.5,4,17,12,12],{"north":3,"south":2,"east":1,"west":4,"up":4,"down":0},-72,[15,9,8]),
+ box([10,5,4.2,15,8,11.8],{"north":4,"south":2,"east":1,"west":4,"up":4,"down":0},-28,[12,7,8]),
+ # Raised bright bevel tracks the arc, reinforcing the crescent silhouette.
+ box([8.8,17.35,3.65,13.3,18,12.35],{"north":4,"south":3,"east":1,"west":4,"up":4,"down":1},-12,[8.5,17.5,8]),
+ box([11.5,15.35,3.65,17.3,16,12.35],{"north":4,"south":3,"east":1,"west":4,"up":4,"down":1},-28,[11,16,8]),
+ box([14.5,11.35,3.65,19.8,12,12.35],{"north":4,"south":3,"east":1,"west":4,"up":4,"down":1},-48,[14,12,8]),
+ box([14.8,7,3.65,17.3,11.5,12.35],{"north":4,"south":3,"east":1,"west":4,"up":4,"down":1},-72,[15,9,8])]
+ model={"parent":"minecraft:item/handheld","textures":{"all":"minecraft:item/death_scythe"},"display":{
+ "firstperson_righthand":{"rotation":[0,-90,25],"translation":[1,2,1],"scale":[0.70,0.70,0.70]},
+ "firstperson_lefthand":{"rotation":[0,90,-25],"translation":[1,2,1],"scale":[0.70,0.70,0.70]},
+ "thirdperson_righthand":{"rotation":[0,-90,55],"translation":[0,3,0.5],"scale":[0.82,0.82,0.82]},
+ "thirdperson_lefthand":{"rotation":[0,90,-55],"translation":[0,3,0.5],"scale":[0.82,0.82,0.82]}},"elements":e}
+ MODEL.write_text(json.dumps(model,indent=2)+"\n",encoding="utf-8")
+ ITEM.write_text(json.dumps({"model":{"type":"minecraft:model","model":"minecraft:item/vanillatouch/death_scythe"}},indent=2)+"\n",encoding="utf-8")
+ print(f"Generated long-shafted crescent scythe with {len(e)} cuboids")
+if __name__=="__main__": main()
