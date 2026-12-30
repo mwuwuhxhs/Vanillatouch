@@ -14,3 +14,11 @@ The build downloads the exact vanilla 26.1.2 totem texture and recolors its pale
 ## Build
 
 Run `python3 -m pip install Pillow`, then `python3 tools/generate_totem_texture.py`.
+
+
+## Blackout Berserker netherite sword
+
+- Replaces only the netherite sword texture; other swords remain vanilla.
+- Uses a compact 16×16 silhouette with a slightly broader blade toward the guard.
+- Recolors the sword into a restrained near-black charcoal palette.
+- The build downloads the exact vanilla 26.1.2 sword texture and generates the replacement.
