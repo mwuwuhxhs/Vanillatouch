@@ -37,6 +37,7 @@ def main():
         recolored = Image.new("RGBA", original.size)
         recolored.putdata(pixels)
         target = OUT / output_name
+        target.parent.mkdir(parents=True, exist_ok=True)
         recolored.save(target, format="PNG", optimize=False)
         print(f"Generated {target} ({original.width}x{original.height})")
 
